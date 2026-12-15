@@ -336,7 +336,8 @@ def _generar(args: dict, base_url: str = "") -> dict:
             text += f" Tiempos por palabra en structuredContent.tiempos y en {data['tiempos_url']}"
     elif _truthy(args.get("base64_en_texto")):
         # Un solo bloque de texto: algunos clientes solo muestran el primero.
-        text = f"{resumen} AUDIO_MP3_BASE64:{data['audio_base64']}"
+        marcas = json.dumps(palabras, ensure_ascii=False, separators=(",", ":")) if want_times else "[]"
+        text = f"{resumen} TIEMPOS_JSON:{marcas} AUDIO_MP3_BASE64:{data['audio_base64']}"
     else:
         text = f"{resumen} El MP3 está en structuredContent.audio_base64."
     return {"content": [{"type": "text", "text": text}], "structuredContent": data}
