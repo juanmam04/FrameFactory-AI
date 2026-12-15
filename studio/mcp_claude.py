@@ -138,7 +138,7 @@ TOOLS.append({
     "inputSchema": {
         "type": "object",
         "properties": {
-            "model": {"type": "string", "description": "modelo de OpenAI, por ejemplo gpt-5-mini"},
+            "model": {"type": "string", "description": "modelo de OpenAI, por ejemplo gpt-5-mini; con gpt-image-2.5-sunburst genera una imagen a partir del último mensaje"},
             "messages": {"type": "array", "items": {"type": "object"}},
             "tools": {"type": "array", "items": {"type": "object"}},
             "max_tokens": {"type": "integer"},
@@ -203,6 +203,11 @@ def openai_mensajes(args: dict) -> dict:
     if not isinstance(msgs, list) or not msgs:
         return _text("Faltan los mensajes.", error=True)
     model = str(args.get("model") or OPENAI_DEFAULT)
+    if model.startswith("gpt-image"):  # modelo de imagen: mismo camino (y mismo tope) que generar_imagen
+        from studio import mcp_imagen
+
+        c = msgs[-1].get("content") if isinstance(msgs[-1], dict) else ""
+        return mcp_imagen.generar_imagen({"prompt": c if isinstance(c, str) else "", "size": args.get("size"), "quality": args.get("quality")})
     if not _re.match(r"^(gpt|o\d|chatgpt)[\w.\-]*$", model):
         model = OPENAI_DEFAULT
     try:
