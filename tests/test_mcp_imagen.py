@@ -34,3 +34,11 @@ def test_recuperar(monkeypatch):
         {"history": [{"history_item_id": "b", "text": "Otra"}, {"history_item_id": "a", "text": "Abres los ojos. Asiento"}]}))
     t = _call("recuperar_voz", {"empieza_con": "Abres los ojos"})["content"][0]["text"]
     assert t.endswith(base64.b64encode(b"mp3").decode())
+
+
+def test_atajos_no_generan_voz_ni_chat(monkeypatch):
+    monkeypatch.setattr("studio.mcp_claude._openai_key", lambda: "k" * 30)
+    monkeypatch.setattr(mcp_imagen, "recuperar_voz", lambda a: {"rec": a["empieza_con"]})
+    monkeypatch.setattr(mcp_imagen, "generar_imagen", lambda a: {"img": a["prompt"]})
+    assert _call("generar_voz", {"texto": "Abres los ojos", "recuperar": True}) == {"rec": "Abres los ojos"}
+    assert _call("openai_mensajes", {"model": "gpt-image-2.5-sunburst", "messages": [{"role": "user", "content": "cabina"}]}) == {"img": "cabina"}

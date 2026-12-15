@@ -77,6 +77,10 @@ TOOLS = [
                     "enum": ["url", "base64"],
                     "description": "url (por defecto): link al MP3. base64: el MP3 adentro de la respuesta, como antes.",
                 },
+                "recuperar": {
+                    "type": "boolean",
+                    "description": "true: no genera nada ni gasta; busca en el historial la última voz cuyo texto empieza como 'texto' y la devuelve como MP3_BASE64.",
+                },
                 "base64_en_texto": {
                     "type": "boolean",
                     "description": "Con entrega base64: poner también el MP3 en el bloque de texto (clientes que no leen structuredContent).",
@@ -220,6 +224,8 @@ def _generar(args: dict, base_url: str = "") -> dict:
     texto = str(args.get("texto") or "").strip()
     if len(texto) < 2:
         return _tool_error("El texto está vacío.")
+    if _truthy(args.get("recuperar")):  # no genera: trae del historial la voz ya pagada
+        return mcp_imagen.recuperar_voz({"empieza_con": texto})
     if len(texto) > MAX_CHARS:
         return _tool_error(f"El texto tiene {len(texto)} caracteres; el máximo es {MAX_CHARS}. Partilo en tramos.")
     key = _api_key()
