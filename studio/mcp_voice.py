@@ -126,9 +126,9 @@ TOOLS = [
 ]
 
 
-from studio import mcp_claude, mcp_youtube  # noqa: E402
+from studio import mcp_claude, mcp_imagen, mcp_youtube  # noqa: E402
 
-TOOLS = TOOLS + mcp_youtube.TOOLS + mcp_claude.TOOLS
+TOOLS = TOOLS + mcp_youtube.TOOLS + mcp_claude.TOOLS + mcp_imagen.TOOLS
 
 
 def _token_ok(token: str) -> bool:
@@ -435,6 +435,8 @@ def _handle(msg: Any, base_url: str = "") -> dict | None:
             return _ok(rid, mcp_youtube.call(name, args))
         if name in mcp_claude.NAMES:
             return _ok(rid, mcp_claude.call(name, args))
+        if name in mcp_imagen.NAMES:
+            return _ok(rid, mcp_imagen.call(name, args))
         return _err(rid, -32602, f"Herramienta desconocida: {name}")
     return _err(rid, -32601, f"Método no soportado: {method}")
 
