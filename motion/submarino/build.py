@@ -1,0 +1,2 @@
+g=open('guia.json').read()
+open('full.html','w').write('<!doctype html><meta charset="utf-8"><style>body{margin:0;background:#000}</style><canvas id="out"></canvas>\n<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script>\n<script>window.GU='+g+';window.MP='+open('mapas.json').read()+'</script>\n<script type="module">\n'+open('comun_a.js').read()+open('mundo.js').read()+open('comun_b.js').read()+open('planos.js').read()+'\n</script>')

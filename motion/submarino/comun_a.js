@@ -1,0 +1,20 @@
+import * as THREE from 'three';
+import {RoundedBoxGeometry as RB} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const U=new URLSearchParams(location.search),VE=U.get('v')==='1',W=VE?720:1280,H=VE?1280:720,Q=+(U.get('q')||1),VF=VE?1.45:1;
+const out=document.getElementById('out');out.width=W*Q;out.height=H*Q;const cx=out.getContext('2d');
+const R=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});R.setPixelRatio(Q);R.setSize(W,H);R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.2;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+const GU=window.GU,SE=GU.S,s0=i=>SE[i].a,s1=i=>SE[i].b,DUR=GU.D;window.DUR=DUR;const wd=(i,n)=>{const w=SE[i].w.find(w=>w[0].toLowerCase().startsWith(n));return w?w[1]:SE[i].a};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},lerp=(a,b,k)=>a+(b-a)*k;
+const sh=(t,f,p)=>Math.sin(t*f+p)*.6+Math.sin(t*f*2.37+p*2)*.4;let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const FT='"Inter","Liberation Sans",Arial',V3=THREE.Vector3;
+const cv=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.wrapS=t.wrapT=THREE.RepeatWrapping;return t};
+const M=(c,r=.7,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:r,...o});
+const steelT=(w=256,h=256,b=150,a=26,vert=true)=>cv(w,h,g=>{g.fillStyle=`rgb(${b},${b+2},${b+6})`;g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){const v=rnd()>.5?255:0;g.fillStyle=`rgba(${v},${v},${v},${rnd()*a/255})`;vert?g.fillRect(rnd()*w,rnd()*h-30,1,40+rnd()*120):g.fillRect(rnd()*w-30,rnd()*h,40+rnd()*120,1)}});
+const concT=cv(512,512,(g,w,h)=>{g.fillStyle='#77756f';g.fillRect(0,0,w,h);for(let i=0;i<9000;i++){const v=rnd()>.5?235:20;g.fillStyle=`rgba(${v},${v},${v},${rnd()*.07})`;const s=1+rnd()*5;g.fillRect(rnd()*w,rnd()*h,s,s)}for(let i=0;i<26;i++){g.fillStyle=`rgba(20,18,14,${.05+rnd()*.12})`;const x=rnd()*w;g.fillRect(x,rnd()*h*.4,2+rnd()*14,80+rnd()*300)}g.fillStyle='rgba(0,0,0,.28)';for(let y=0;y<h;y+=128)g.fillRect(0,y,w,2)});
+const woodT=cv(256,512,(g,w,h)=>{g.fillStyle='#5d3a22';g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.fillStyle=`rgba(${rnd()>.5?'25,12,5':'170,110,65'},${rnd()*.16})`;g.fillRect(rnd()*w,rnd()*h-60,1+rnd()*2,60+rnd()*260)}});
+const steel=M(0xffffff,.34,{metalness:.75,map:steelT()}),dsteel=M(0x565c64,.45,{metalness:.6}),blk=M(0x0f1114,.5),brass=M(0xb58a45,.32,{metalness:.8}),chrome=M(0xd5d9de,.18,{metalness:.9});
+const puff=cv(64,64,g=>{const q=g.createRadialGradient(32,32,0,32,32,32);q.addColorStop(0,'rgba(255,255,255,1)');q.addColorStop(.35,'rgba(255,255,255,.35)');q.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=q;g.fillRect(0,0,64,64)});
+const spr=(c,s)=>{const m=new THREE.Sprite(new THREE.SpriteMaterial({map:puff,color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));m.scale.setScalar(s);return m};
+{const e=new THREE.Scene();e.background=new THREE.Color(0x10141b);const b=(x,y,z,w,h,c,i)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(i),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);e.add(m)};b(0,5,0,5,5,0xfff0d8,5);b(5,1,2,2,5,0x6f9ce0,2.2);b(-5,0,-2,2,5,0xffb070,1.2);b(0,-4,0,8,8,0x1a1510,1);window.ENV=new THREE.PMREMGenerator(R).fromScene(e,.04).texture}
+const mkS=(bg,f)=>{const s=new THREE.Scene();s.background=new THREE.Color(bg);if(f)s.fog=new THREE.FogExp2(bg,f);s.environment=window.ENV;s.environmentIntensity=.5;return s};
+const add=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o};
