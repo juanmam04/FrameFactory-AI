@@ -1,0 +1,20 @@
+# Temas (elegir el primero que todavía no esté publicado, salvo que haya una razón mejor)
+
+Cada uno tiene su propia forma de contarse: no repetir la estructura del día anterior.
+
+1. Un agujero que atraviesa la Tierra y tú caes adentro (viaje, ida y vuelta, física)
+2. Se apaga todo internet durante una semana (cronología día por día, ciudad)
+3. Tu paracaídas no abre (segundos contados; casos reales de sobrevivientes)
+4. La Luna desaparece esta noche (de lo hermoso a lo raro; planeta visto de afuera)
+5. Te quedas en pleno espacio y se corta tu cable (silencio, órbita, herramientas reales)
+6. Un avión se parte y caes en la selva (caso Juliane Koepcke, 1971; con respeto)
+7. Te pierdes en el desierto con un litro de agua (decisiones, mapa, qué haría un experto)
+8. Un meteorito entra sobre tu ciudad (caso Cheliábinsk 2013; línea de tiempo)
+9. Quedas enterrado por una avalancha (burbuja de aire, minutos, qué hacer)
+10. Eres la última persona del planeta (años, la ciudad se apaga y crece el verde)
+11. Pasas un invierno en la Antártida sin poder salir (meses, mente, rutina)
+12. Se apaga la luz de todo el país (hora por hora; qué falla primero)
+13. Tu tren se queda sin frenos (caso real, cómo lo paran)
+14. Viajas al centro de un huracán (capas, el ojo, los aviones que entran de verdad)
+15. El Sol se apaga (ocho minutos sin saberlo, días, meses)
+16. Caes en arenas movedizas (mito contra realidad, humor sutil)
